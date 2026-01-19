@@ -40,8 +40,8 @@
 
 1.  **複製專案**：
     ```bash
-    git clone https://github.com/您的用戶名/您的專案名.git
-    cd 您的專案名
+    git clone https://github.com/hsumax0216/WatermarkIsAllYouNeed.git
+    cd WatermarkIsAllYouNeed
     ```
 2.  **開啟專案**：使用 VS Code 或其他編輯器開啟此專案資料夾。
 3.  **運行本地伺服器 (推薦)**：
