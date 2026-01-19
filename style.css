@@ -4,9 +4,10 @@ body {
     color: #333;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     min-height: 100vh;
     margin: 0;
+    padding: 2rem 0;
 }
 
 .container {
@@ -21,19 +22,35 @@ body {
 h1 {
     text-align: center;
     color: #1a73e8;
+    margin-bottom: 2rem;
+}
+
+.main-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
     margin-bottom: 1.5rem;
 }
 
-.controls {
+.settings-panel {
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
-    margin-bottom: 1.5rem;
+    align-items: center;
 }
 
 .control-group {
     display: flex;
     flex-direction: column;
+}
+
+.control-group.wide {
+    grid-column: 1 / -1;
 }
 
 .control-group label {
@@ -42,10 +59,17 @@ h1 {
     color: #555;
 }
 
-.control-group input[type="text"],
-.control-group input[type="number"],
+.control-group label span {
+    font-weight: normal;
+    background-color: #e9ecef;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
 .control-group input[type="file"],
-.control-group select {
+.control-group select,
+.control-group input[type="number"] {
     padding: 0.75rem;
     border: 1px solid #ccc;
     border-radius: 5px;
@@ -54,9 +78,48 @@ h1 {
     box-sizing: border-box;
 }
 
-.control-group input[type="color"] {
-    padding: 0.25rem;
-    height: 40px;
+.slider-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.slider-group input[type="range"] {
+    flex-grow: 1;
+    height: 10px;
+}
+
+.slider-group input[type="number"] {
+    width: 80px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.scale-controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.scale-btn {
+    background-color: #e0e0e0;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+    font-size: 0.9rem;
+}
+
+.scale-btn:hover {
+    background-color: #d5d5d5;
+}
+
+.scale-btn:active {
+    background-color: #1a73e8;
+    color: #fff;
+    border-color: #1a73e8;
 }
 
 canvas {
@@ -64,26 +127,41 @@ canvas {
     margin: 0 auto;
     max-width: 100%;
     border-radius: 5px;
-    border: 1px dashed #ccc;
+    border: 2px dashed #ccc;
     background-color: #fafafa;
 }
 
 .actions {
-    text-align: center;
-    margin-top: 1.5rem;
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 1.5rem;
+}
+
+.output-settings {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
 }
 
 #downloadBtn {
-    background-color: #1a73e8;
+    background-color: #28a745;
     color: #fff;
     border: none;
-    padding: 0.75rem 1.5rem;
-    font-size: 1.1rem;
+    padding: 0.85rem 1.8rem;
+    font-size: 1.2rem;
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s;
+    margin-left: auto; /* Pushes button to the very right if space allows */
 }
 
 #downloadBtn:hover {
-    background-color: #155ab6;
+    background-color: #218838;
+}
+
+.hidden {
+    display: none !important;
 }

@@ -3,35 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>圖片加水印工具</title>
+    <title>圖片浮水印工具</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <h1>圖片加水印工具</h1>
-        <div class="controls">
+        <h1>圖片浮水印工具</h1>
+        <div class="main-controls">
             <div class="control-group">
-                <label for="imageLoader">上傳圖片:</label>
-                <input type="file" id="imageLoader" name="imageLoader" accept="image/*"/>
+                <label for="baseImageLoader">1. 上傳基底圖片:</label>
+                <input type="file" id="baseImageLoader" accept="image/*"/>
             </div>
             <div class="control-group">
-                <label for="watermarkText">水印文字:</label>
-                <input type="text" id="watermarkText" value="浮水印">
+                <label for="watermarkImageLoader">2. 上傳浮水印圖片:</label>
+                <input type="file" id="watermarkImageLoader" accept="image/*"/>
             </div>
+        </div>
+
+        <div class="settings-panel">
             <div class="control-group">
-                <label for="fontSize">字體大小:</label>
-                <input type="number" id="fontSize" value="48">
+                <label>3. 快速縮放:</label>
+                <div class="scale-controls">
+                    <button class="scale-btn" data-scale="fit-width">符合寬度</button>
+                    <button class="scale-btn" data-scale="fit-height">符合高度</button>
+                    <button class="scale-btn" data-scale="fill">填充</button>
+                    <button class="scale-btn" data-scale="original">原始尺寸</button>
+                </div>
             </div>
-            <div class="control-group">
-                <label for="fontColor">字體顏色:</label>
-                <input type="color" id="fontColor" value="#ffffff">
+             <div class="control-group wide">
+                <label for="sizeSlider">縮放比例: <span id="sizeValue">100</span>%</label>
+                <div class="slider-group">
+                    <input type="range" id="sizeSlider" min="1" max="500" value="100">
+                    <input type="number" id="sizeInput" min="1" max="500" value="100">
+                </div>
+            </div>
+            <div class="control-group wide">
+                <label for="rotationSlider">旋轉角度: <span id="rotationValue">0</span>°</label>
+                 <div class="slider-group">
+                    <input type="range" id="rotationSlider" min="0" max="360" value="0">
+                    <input type="number" id="rotationInput" min="0" max="360" value="0">
+                </div>
             </div>
             <div class="control-group">
                 <label for="opacity">透明度:</label>
                 <input type="range" id="opacity" min="0" max="1" step="0.1" value="0.5">
             </div>
             <div class="control-group">
-                <label for="position">水印位置:</label>
+                <label for="position">浮水印位置:</label>
                 <select id="position">
                     <option value="center">中央</option>
                     <option value="top-left">左上</option>
@@ -41,8 +59,24 @@
                 </select>
             </div>
         </div>
+        
         <canvas id="canvas"></canvas>
+        
         <div class="actions">
+            <div class="output-settings">
+                <div class="control-group">
+                    <label for="formatSelector">輸出格式:</label>
+                    <select id="formatSelector">
+                        <option value="jpeg" selected>JPEG</option>
+                        <option value="png">PNG</option>
+                        <option value="webp">WEBP</option>
+                    </select>
+                </div>
+                <div class="control-group" id="qualityControl">
+                    <label for="qualitySlider">輸出品質: <span id="qualityValue">92</span></label>
+                    <input type="range" id="qualitySlider" min="0" max="100" value="92">
+                </div>
+            </div>
             <button id="downloadBtn">下載圖片</button>
         </div>
     </div>
